@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraveKart — Good Food. Great Mood.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #FF5A1F;
+      --orange-hover: #e54b13;
+      --orange-2: #FF8A00;
+      --cream: #FFFDF9;
+      --white: #FFFFFF;
+      --dark: #202124;
+      --gray: #777777;
+      --light-orange: #FFF0E8;
+      --border: rgba(32, 33, 36, 0.09);
+      --shadow-card: 0 4px 20px rgba(32, 33, 36, 0.06);
+      --shadow-soft: 0 12px 32px -10px rgba(32, 33, 36, 0.12);
+      --shadow-glow: 0 10px 24px -6px rgba(255, 90, 31, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .page-pad {
+      padding: 36px 0 64px;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .items-center {
+      align-items: center;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    .wrap {
+      flex-wrap: wrap;
+    }
+
+    .gap-1 {
+      gap: 6px;
+    }
+
+    .gap-2 {
+      gap: 10px;
+    }
+
+    .gap-3 {
+      gap: 16px;
+    }
+
+    .gap-4 {
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-8 {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+
+      .grid-4,
+      .grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-8 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .split-7-5,
+      .split-6-6,
+      .split-5-7 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .grid-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-8 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .announce-bar {
+      background: var(--dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    .maint-bar {
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .logo-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-title span {
+      color: var(--orange);
+    }
+
+    .logo-tag {
+      font-size: 10px;
+      color: var(--gray);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.2s;
+      color: var(--dark);
+    }
+
+    .nav-link:hover {
+      background: var(--light-orange);
+      color: var(--orange);
+    }
+
+    .nav-link.active {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--dark);
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 14px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 960px) {
+
+      .nav-links,
+      .desktop-auth {
+        display: none !important;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--light-orange);
+      color: var(--orange);
+      border: 1px solid rgba(255, 90, 31, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--dark);
+      border: 1px solid rgba(32, 33, 36, 0.14);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .btn-success {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 12px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: 0.2s;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 0;
+      color: var(--dark);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill-orange {
+      background: var(--light-orange);
+      color: var(--orange);
+    }
+
+    .pill-green {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .pill-red {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .pill-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .pill-gray {
+      background: #f3f4f6;
+      color: var(--dark);
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      border: 1px solid rgba(32, 33, 36, 0.14);
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--dark);
+      outline: none;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--orange);
+      background: #fff;
+    }
+
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 5px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid rgba(32, 33, 36, 0.12);
+      border-radius: 999px;
+      padding: 6px 6px 6px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      flex: 1;
+      font-size: 14px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FFF7EF 55%, #FFF0E8 100%);
+      padding: 42px 0 54px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.07;
+      font-weight: 800;
+      margin: 16px 0 0;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--orange);
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+    }
+
+    .hero-tag-top {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 14px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-tag-bot {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(32, 33, 36, 0.92);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trust-bar {
+      margin-top: 32px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      margin: 4px 0 0;
+    }
+
+    .promo-banner {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .newsletter-box {
+      background: var(--light-orange);
+      border-radius: 28px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .media-box {
+      position: relative;
+      height: 185px;
+      background: var(--light-orange);
+      overflow: hidden;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .card-hover:hover .media-box img {
+      transform: scale(1.05);
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 10px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .cat-card:hover {
+      border-color: var(--orange);
+      background: var(--light-orange);
+      transform: translateY(-2px);
+    }
+
+    .cat-card img {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--light-orange);
+    }
+
+    .dash-shell {
+      display: flex;
+      min-height: 100vh;
+      background: var(--cream);
+    }
+
+    .dash-sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dash-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dash-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dash-body {
+      padding: 28px;
+      flex: 1;
+    }
+
+    .dash-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dark);
+      transition: 0.15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .dash-nav-item:hover {
+      background: var(--light-orange);
+      color: var(--orange);
+    }
+
+    .dash-nav-item.active {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    @media (max-width: 960px) {
+      .dash-sidebar {
+        display: none;
+      }
+
+      .dash-sidebar.open {
+        display: flex;
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 60;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      }
+
+      .dash-body {
+        padding: 18px;
+      }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th {
+      padding: 10px 12px 10px 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gray);
+      border-bottom: 1px solid #eee;
+    }
+
+    td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .alert-err {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .sandbox-card {
+      background: linear-gradient(135deg, #202124 0%, #2f3136 55%, #3f2419 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .footer {
+      background: #1C1D20;
+      color: #d1d5db;
+      padding: 48px 0 26px;
+      margin-top: 40px;
+    }
+
+    .footer a:hover {
+      color: var(--orange);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <script>
+    // -----------------------------------------------------------------------
+    // API & App State
+    // -----------------------------------------------------------------------
+    const API_BASE = window.location.protocol.startsWith('http') ? '/api' : 'http://127.0.0.1:5000/api';
+
+    const state = {
+      user: JSON.parse(localStorage.getItem('cravekart_user') || 'null'),
+      token: localStorage.getItem('cravekart_token') || '',
+      siteConfig: null,
+      categories: [],
+      restaurants: [],
+      foods: [],
+      cart: { items: [], summary: { subtotal: 0, discount: 0, delivery_fee: 0, tax: 0, total: 0, coupon_code: null } },
+      couponCode: '',
+      wishlistIds: [],
+      mobileNav: false,
+      quickSearchOpen: false,
+      sidebarOpen: false,
+      trackTimer: null,
+      toast: null,
+      payState: { method: 'DEMO_CARD', cardBrand: 'Visa', cardNumber: '4242 4242 4242 4242', cardHolder: 'Priya Sharma', expiry: '12/28', cvv: '424', upiId: 'foodie@okcrave', walletName: 'CravePay Wallet' },
+    };
+
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function api(path, opts = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+      if (state.token) headers.Authorization = `Bearer ${state.token}`;
+      const res = await fetch(`${API_BASE}${path}`, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.message || `Request failed (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      return data.data;
+    }
+
+    function showToast(msg, type = 'success') {
+      state.toast = { msg, type, id: Date.now() };
+      renderToast();
+      setTimeout(() => { if (state.toast && Date.now() - state.toast.id >= 2600) { state.toast = null; renderToast(); } }, 2800);
+    }
+
+    function renderToast() {
+      const old = document.getElementById('ck-toast');
+      if (old) old.remove();
+      if (!state.toast) return;
+      const el = document.createElement('div');
+      el.id = 'ck-toast';
+      el.className = 'toast';
+      el.innerHTML = `<span style="color:${state.toast.type === 'error' ? '#f87171' : '#FF8A00'}">${state.toast.type === 'error' ? '!' : '✓'}</span><span>${esc(state.toast.msg)}</span>`;
+      document.body.appendChild(el);
+    }
+
+    function dashForRole(role) {
+      if (role === 'RESTAURANT') return '/restaurant/dashboard';
+      if (role === 'DELIVERY_PARTNER') return '/delivery/dashboard';
+      if (role === 'ADMIN') return '/admin/dashboard';
+      return '/customer/dashboard';
+    }
+
+    function currentRoute() {
+      const h = window.location.hash.replace(/^#/, '') || '/';
+      const [path, qs] = h.split('?');
+      return { path: path || '/', params: new URLSearchParams(qs || '') };
+    }
+
+    function navigate(path) {
+      if (state.trackTimer) { clearInterval(state.trackTimer); state.trackTimer = null; }
+      state.mobileNav = false;
+      state.sidebarOpen = false;
+      window.location.hash = '#' + path;
+    }
+
+    function setAuth(token, user) {
+      state.token = token || '';
+      state.user = user || null;
+      if (token) localStorage.setItem('cravekart_token', token); else localStorage.removeItem('cravekart_token');
+      if (user) localStorage.setItem('cravekart_user', JSON.stringify(user)); else localStorage.removeItem('cravekart_user');
+    }
+
+    async function refreshCart() {
+      if (!state.token) {
+        const guest = JSON.parse(localStorage.getItem('cravekart_guest_cart') || '[]');
+        const sub = Number(guest.reduce((a, x) => a + x.unit_price * x.quantity, 0).toFixed(2));
+        const fee = guest.length ? 2.99 : 0;
+        let disc = 0, code = null;
+        const c = state.couponCode.trim().toUpperCase();
+        if (c === 'WELCOME50' && sub >= 10) { disc = Math.min(Number((sub * 0.5).toFixed(2)), 15); code = c; }
+        else if (c === 'CRAVE20' && sub >= 15) { disc = Math.min(Number((sub * 0.2).toFixed(2)), 10); code = c; }
+        const taxable = Math.max(0, sub - disc);
+        const tax = Number((taxable * 0.08).toFixed(2));
+        state.cart = { items: guest, summary: { subtotal: sub, discount: disc, delivery_fee: fee, tax, total: Number((taxable + fee + tax).toFixed(2)), coupon_code: code } };
+        return;
+      }
+      try {
+        const q = state.couponCode ? `?coupon=${encodeURIComponent(state.couponCode)}` : '';
+        state.cart = await api(`/cart${q}`);
+      } catch { }
+    }
+
+    async function refreshWishlist() {
+      if (!state.token) { state.wishlistIds = []; return; }
+      try { const w = await api('/profile/wishlist'); state.wishlistIds = (w.items || []).map((x) => x.item_id); } catch { }
+    }
+
+    async function addToCart(food, qty = 1) {
+      if (!state.token) {
+        const cur = JSON.parse(localStorage.getItem('cravekart_guest_cart') || '[]');
+        if (cur.length && cur[0].restaurant_id !== food.restaurant_id) {
+          if (!confirm('Cart has items from another restaurant. Replace cart?')) return;
+          cur.length = 0;
+        }
+        const ex = cur.find((i) => i.food_id === food.food_id);
+        const up = food.final_price ?? food.price;
+        if (ex) { ex.quantity += qty; ex.line_total = Number((ex.quantity * up).toFixed(2)); }
+        else cur.push({ food_id: food.food_id, restaurant_id: food.restaurant_id, restaurant_name: food.restaurant_name, name: food.name, image_url: food.image_url, unit_price: up, quantity: qty, line_total: Number((qty * up).toFixed(2)) });
+        localStorage.setItem('cravekart_guest_cart', JSON.stringify(cur));
+        await refreshCart(); showToast(`${food.name} added to cart`); renderRoute(); return;
+      }
+      try {
+        state.cart = await api('/cart', { method: 'POST', body: JSON.stringify({ food_id: food.food_id, quantity: qty }) });
+        showToast(`${food.name} added to cart`); renderRoute();
+      } catch (e) {
+        if (e.status === 409 && confirm('Cart has items from another restaurant. Replace cart?')) {
+          state.cart = await api('/cart', { method: 'POST', body: JSON.stringify({ food_id: food.food_id, quantity: qty, replace_restaurant: true }) });
+          showToast(`${food.name} added to cart`); renderRoute();
+        } else showToast(e.message, 'error');
+      }
+    }
+
+    async function toggleWishlist(id, type = 'food') {
+      if (!state.token) { showToast('Sign in to save wishlist items', 'error'); return; }
+      const r = await api('/profile/wishlist', { method: 'POST', body: JSON.stringify({ item_id: id, item_type: type }) });
+      await refreshWishlist();
+      showToast(r.wishlisted ? 'Saved to wishlist' : 'Removed from wishlist');
+      renderRoute();
+    }
+
+    // -----------------------------------------------------------------------
+    // Shared Shell Templates
+    // -----------------------------------------------------------------------
+    const logoHtml = (dark = false) => `
+      <a class="logo" onclick="navigate('/')">
+        <div class="logo-box">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>
+            <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-title" style="color:${dark ? '#fff' : 'var(--dark)'}">Crave<span>Kart</span></div>
+          <p class="logo-tag">Good Food. Great Mood.</p>
+        </div>
+      </a>`;
+
+    function mainLayout(bodyHtml, activePath) {
+      const cfg = state.siteConfig;
+      const count = (state.cart.items || []).reduce((a, x) => a + Number(x.quantity || 0), 0);
+      const links = [['Home', '/'], ['Restaurants', '/restaurants'], ['Menu', '/menu'], ['Track Order', '/track-order'], ['About', '/about'], ['Contact', '/contact']];
+      return `
+        ${cfg?.maintenance_mode ? `<div class="maint-bar">Scheduled Maintenance Notice: Some restaurant services may experience slight delays.</div>` : ''}
+        ${cfg?.announcement_enabled && cfg?.announcement_text ? `<div class="announce-bar">📢 ${esc(cfg.announcement_text)}</div>` : ''}
+        <header class="navbar">
+          <div class="container nav-inner">
+            ${logoHtml(false)}
+            <nav class="nav-links">
+              ${links.map(([l, p]) => `<a class="nav-link ${activePath === p ? 'active' : ''}" onclick="navigate('${p}')">${l}</a>`).join('')}
+            </nav>
+            <div class="flex items-center gap-2">
+              <button class="icon-btn" onclick="state.quickSearchOpen=!state.quickSearchOpen;renderRoute()" title="Search">🔍</button>
+              <a class="icon-btn" onclick="navigate('/cart')" title="Cart">🛒${count > 0 ? `<span class="badge-count">${count}</span>` : ''}</a>
+              <div class="desktop-auth flex items-center gap-2">
+                ${state.user ? `
+                  <a class="btn btn-secondary btn-sm" onclick="navigate('${dashForRole(state.user.role)}')">Dashboard</a>
+                  <button class="icon-btn" onclick="setAuth('',null);refreshCart();navigate('/')" title="Logout">↪</button>
+                ` : `<a class="btn btn-primary btn-sm" onclick="navigate('/login')">Login / Sign Up</a>`}
+              </div>
+              <button class="icon-btn mobile-toggle" onclick="state.mobileNav=!state.mobileNav;renderRoute()">☰</button>
+            </div>
+          </div>
+          ${state.quickSearchOpen ? `<form class="container flex gap-2" style="padding-bottom:12px" onsubmit="event.preventDefault();navigate('/menu?search='+encodeURIComponent(this.q.value))"><input name="q" class="input" placeholder="Search burgers, pizza, biryani..." autofocus /><button class="btn btn-primary btn-sm">Search</button></form>` : ''}
+          ${state.mobileNav ? `<div class="mobile-drawer">${links.map(([l, p]) => `<a class="nav-link ${activePath === p ? 'active' : ''}" onclick="navigate('${p}')">${l}</a>`).join('')}<a class="btn btn-primary btn-sm" style="margin-top:8px" onclick="navigate('${state.user ? dashForRole(state.user.role) : '/login'}')">${state.user ? 'Open Dashboard' : 'Login / Sign Up'}</a></div>` : ''}
+        </header>
+        <main>${bodyHtml}</main>
+        <footer class="footer"><div class="container">
+          <div class="grid-4">
+            <div>${logoHtml(true)}<p style="font-size:13px;color:#9ca3af;margin-top:12px">Your favourite food delivered fresh and fast from top kitchens.</p></div>
+            <div><strong style="color:#fff;font-size:13px">QUICK LINKS</strong><div class="flex-col gap-1" style="margin-top:12px;font-size:13px"><a onclick="navigate('/')">Home</a><a onclick="navigate('/restaurants')">Restaurants</a><a onclick="navigate('/menu')">Menu</a><a onclick="navigate('/track-order')">Track Order</a></div></div>
+            <div><strong style="color:#fff;font-size:13px">FOR PARTNERS</strong><div class="flex-col gap-1" style="margin-top:12px;font-size:13px"><a onclick="navigate('/register?role=Restaurant')">Become a Restaurant Partner</a><a onclick="navigate('/register?role=Delivery%20Partner')">Become a Delivery Partner</a><a onclick="navigate('/login')">Partner Login</a></div></div>
+            <div><strong style="color:#fff;font-size:13px">SUPPORT</strong><div class="flex-col gap-1" style="margin-top:12px;font-size:13px"><a onclick="navigate('/contact')">Contact Support</a><a onclick="navigate('/about')">Privacy Policy &amp; Terms</a></div></div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.1);margin-top:28px;padding-top:18px;font-size:12px;color:#9ca3af" class="flex justify-between wrap">
+            <span>&copy; ${new Date().getFullYear()} CraveKart. All rights reserved.</span><span>Good Food. Great Mood.</span>
+          </div>
+        </div></footer>`;
+    }
+
+    function dashLayout(title, subtitle, navItems, activePath, bodyHtml) {
+      return `
+        <div class="dash-shell">
+          <aside class="dash-sidebar ${state.sidebarOpen ? 'open' : ''}">
+            <div>
+              <div class="flex items-center justify-between" style="margin-bottom:20px">${logoHtml(false)}<button class="icon-btn mobile-toggle" onclick="state.sidebarOpen=false;renderRoute()">✕</button></div>
+              <div style="background:var(--light-orange);border-radius:16px;padding:14px;margin-bottom:18px">
+                <div style="font-size:11px;font-weight:800;color:var(--orange);text-transform:uppercase">${esc((state.user?.role || '').replace('_', ' '))}</div>
+                <div style="font-weight:800;font-size:14px;margin-top:2px">${esc(state.user?.full_name)}</div>
+                <div style="font-size:12px;color:var(--gray)">${esc(state.user?.email)}</div>
+              </div>
+              <nav class="flex-col gap-1">
+                ${navItems.map(([lbl, path, ico]) => `<button class="dash-nav-item ${activePath === path ? 'active' : ''}" onclick="navigate('${path}')"><span>${ico}</span><span>${lbl}</span></button>`).join('')}
+              </nav>
+            </div>
+            <div class="flex-col gap-1" style="border-top:1px solid #f3f4f6;padding-top:12px">
+              <button class="dash-nav-item" onclick="navigate('/')">🏠 Storefront</button>
+              <button class="dash-nav-item" style="color:#dc2626" onclick="setAuth('',null);refreshCart();navigate('/login')">↪ Sign Out</button>
+            </div>
+          </aside>
+          <div class="dash-main">
+            <header class="dash-header">
+              <div class="flex items-center gap-2">
+                <button class="icon-btn mobile-toggle" onclick="state.sidebarOpen=true;renderRoute()">☰</button>
+                <div><h1 style="margin:0;font-size:20px;font-weight:800">${esc(title)}</h1>${subtitle ? `<p style="margin:0;font-size:12.5px;color:var(--gray)">${esc(subtitle)}</p>` : ''}</div>
+              </div>
+              <a class="btn btn-secondary btn-sm" onclick="navigate('/menu')">Browse Menu</a>
+            </header>
+            <div class="dash-body">${bodyHtml}</div>
+          </div>
+        </div>`;
+    }
+
+    const restaurantCard = (r) => {
+      const wished = state.wishlistIds.includes(r.restaurant_id);
+      return `<div class="card card-hover">
+        <div class="media-box"><img src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" />
+          <button class="heart-btn" onclick="toggleWishlist('${esc(r.restaurant_id)}','restaurant')">${wished ? '❤️' : '🤍'}</button>
+        </div>
+        <div style="padding:16px">
+          <div style="font-size:12px;color:var(--gray)">⭐ <strong style="color:var(--dark)">${Number(r.rating || 4.5).toFixed(1)}</strong> (${r.review_count || 0}+)</div>
+          <h3 style="margin:6px 0 2px;font-size:16px;font-weight:800">${esc(r.name)}</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--gray)">${esc(r.cuisine_type)}</p>
+          <div class="flex items-center justify-between" style="margin-top:14px;padding-top:12px;border-top:1px solid #f3f4f6">
+            <div style="font-size:12px;color:var(--gray)"><strong style="color:var(--dark)">⏱ ${esc(r.delivery_time)}</strong><div>$${Number(r.delivery_fee).toFixed(2)} fee</div></div>
+            <a class="btn btn-primary btn-sm" onclick="navigate('/restaurants/${esc(r.restaurant_id)}')">View →</a>
+          </div>
+        </div>
+      </div>`;
+    };
+
+    const foodCard = (f) => {
+      const wished = state.wishlistIds.includes(f.food_id);
+      window._foodMap[f.food_id] = f;
+      return `<div class="card card-hover flex-col">
+        <div class="media-box"><a onclick="navigate('/foods/${esc(f.food_id)}')"><img src="${esc(f.image_url)}" alt="${esc(f.name)}" loading="lazy" /></a>
+          ${f.discount_percent > 0 ? `<span class="pill" style="position:absolute;top:12px;left:12px;background:#FF5A1F;color:#fff;font-size:11px">${f.discount_percent}% OFF</span>` : ''}
+          <button class="heart-btn" onclick="toggleWishlist('${esc(f.food_id)}','food')">${wished ? '❤️' : '🤍'}</button>
+        </div>
+        <div class="flex-col" style="padding:16px;flex:1">
+          <div class="flex justify-between" style="font-size:12px;color:var(--gray)"><span>${esc(f.restaurant_name)}</span><strong style="color:var(--dark)">⭐ ${Number(f.rating).toFixed(1)}</strong></div>
+          <a onclick="navigate('/foods/${esc(f.food_id)}')" style="margin-top:6px;font-size:15.5px;font-weight:800">${esc(f.name)}</a>
+          <p style="margin:4px 0 12px;font-size:12.5px;color:var(--gray);flex:1">${esc(f.description)}</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2"><strong style="font-size:18px">$${Number(f.final_price ?? f.price).toFixed(2)}</strong>${f.discount_percent > 0 ? `<span style="font-size:12px;color:var(--gray);text-decoration:line-through">$${Number(f.price).toFixed(2)}</span>` : ''}</div>
+            <button class="btn btn-primary btn-sm" ${f.is_available ? '' : 'disabled'} onclick="addToCart(window._foodMap['${esc(f.food_id)}'],1)">+ ${f.is_available ? 'Add to Cart' : 'Unavailable'}</button>
+          </div>
+        </div>
+      </div>`;
+    };
+    window._foodMap = {};
+
+    function demoPaymentHtml(amount, allowCod = true) {
+      const p = state.payState;
+      const tabs = [['DEMO_CARD', '💳 Demo Card'], ['DEMO_UPI', '📱 Demo UPI'], ['DEMO_WALLET', '👛 Demo Wallet']];
+      if (allowCod) tabs.push(['COD', '💵 Cash on Delivery']);
+      return `<div class="panel" id="demo-pay-panel">
+        <div class="flex items-center justify-between wrap gap-2">
+          <div><h3 style="margin:0;font-size:17px;font-weight:800">CravePay Demo Checkout</h3><p style="margin:0;font-size:12px;color:var(--gray)">Interactive sandbox — no real funds charged</p></div>
+          <span class="pill pill-amber">✨ DEMO SANDBOX</span>
+        </div>
+        <div class="grid-4" style="margin-top:16px;gap:10px">
+          ${tabs.map(([id, lbl]) => `<button type="button" class="btn btn-sm" onclick="state.payState.method='${id}';updatePayPanel(${amount},${allowCod})" style="border-radius:14px;padding:11px;background:${p.method === id ? 'var(--light-orange)' : 'var(--cream)'};color:${p.method === id ? 'var(--orange)' : 'var(--dark)'};border:${p.method === id ? '1.5px solid var(--orange)' : '1px solid var(--border)'}">${lbl}</button>`).join('')}
+        </div>
+        ${p.method === 'DEMO_CARD' ? `
+          <div class="flex-col gap-3" style="margin-top:16px">
+            <div class="sandbox-card">
+              <div class="flex justify-between"><span style="font-size:11px;font-weight:800;color:#FF8A00">CRAVEPAY TEST CARD</span><span class="pill" style="background:rgba(255,255,255,0.12);color:#fff">${esc(p.cardBrand)}</span></div>
+              <div style="margin-top:16px;font-family:monospace;font-size:19px;font-weight:700;letter-spacing:2px">${esc(p.cardNumber)}</div>
+              <div class="flex justify-between" style="margin-top:16px;font-size:12px"><div><div style="font-size:10px;color:#9ca3af">CARDHOLDER</div>${esc(p.cardHolder)}</div><div style="text-align:right"><div style="font-size:10px;color:#9ca3af">EXPIRES</div>${esc(p.expiry)}</div></div>
+            </div>
+            <div class="flex wrap gap-2">
+              <button type="button" class="btn btn-outline btn-sm" onclick="Object.assign(state.payState,{cardNumber:'4242 4242 4242 4242',cardBrand:'Visa'});updatePayPanel(${amount},${allowCod})">Visa Success (4242)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="Object.assign(state.payState,{cardNumber:'5555 4444 3333 4444',cardBrand:'Mastercard'});updatePayPanel(${amount},${allowCod})">Mastercard (4444)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="Object.assign(state.payState,{cardNumber:'4000 0000 0000 0002',cardBrand:'Visa'});updatePayPanel(${amount},${allowCod})">Simulate Decline (0002)</button>
+            </div>
+            <div class="grid-2" style="gap:10px">
+              <div style="grid-column:1/-1"><label class="label">Card Number</label><input class="input" value="${esc(p.cardNumber)}" oninput="state.payState.cardNumber=this.value.replace(/\\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();state.payState.cardBrand=state.payState.cardNumber.startsWith('5')?'Mastercard':'Visa'" /></div>
+              <div><label class="label">Cardholder</label><input class="input" value="${esc(p.cardHolder)}" oninput="state.payState.cardHolder=this.value" /></div>
+              <div class="grid-2" style="gap:8px"><div><label class="label">Expiry</label><input class="input" value="${esc(p.expiry)}" oninput="state.payState.expiry=this.value" /></div><div><label class="label">CVV</label><input class="input" type="password" value="${esc(p.cvv)}" oninput="state.payState.cvv=this.value" /></div></div>
+            </div>
+          </div>` : ''}
+        ${p.method === 'DEMO_UPI' ? `
+          <div class="flex-col gap-2" style="margin-top:16px">
+            <label class="label">Demo UPI ID / VPA</label>
+            <input class="input" value="${esc(p.upiId)}" oninput="state.payState.upiId=this.value" />
+            <div class="flex wrap gap-2">${['foodie@okcrave', 'priya@ybl', 'crave@paytm'].map(u => `<button type="button" class="btn btn-outline btn-sm" onclick="state.payState.upiId='${u}';updatePayPanel(${amount},${allowCod})">${u}</button>`).join('')}</div>
+          </div>` : ''}
+        ${p.method === 'DEMO_WALLET' ? `
+          <div class="grid-2" style="margin-top:16px;gap:10px">
+            ${['CravePay Wallet', 'Demo GPay', 'Demo PhonePe', 'Amazon Pay (Demo)'].map(w => `<button type="button" class="btn btn-outline" onclick="state.payState.walletName='${w}';updatePayPanel(${amount},${allowCod})" style="border-radius:14px;background:${p.walletName === w ? 'var(--light-orange)' : '#fff'};border-color:${p.walletName === w ? 'var(--orange)' : 'var(--border)'}">${w}</button>`).join('')}
+          </div>` : ''}
+        ${p.method === 'COD' ? `<div style="margin-top:16px;padding:14px;border-radius:14px;background:#ecfdf5;color:#065f46;font-size:13px"><strong>Cash on Delivery:</strong> Pay <strong>$${Number(amount).toFixed(2)}</strong> in cash upon arrival.</div>` : ''}
+      </div>`;
+    }
+
+    window.updatePayPanel = (amount, allowCod) => {
+      const el = document.getElementById('demo-pay-panel');
+      if (el) el.outerHTML = demoPaymentHtml(amount, allowCod);
+    };
+
+    function getPayPayload() {
+      const p = state.payState;
+      const last4 = (p.cardNumber || '').replace(/\D/g, '').slice(-4) || '4242';
+      return {
+        payment_method: p.method,
+        payment_details: p.method === 'DEMO_CARD' ? { card_brand: p.cardBrand, card_last4: last4, card_holder: p.cardHolder, simulate_decline: last4 === '0002' }
+          : p.method === 'DEMO_UPI' ? { upi_id: p.upiId }
+            : p.method === 'DEMO_WALLET' ? { wallet_name: p.walletName } : {},
+      };
+    }
+
+    function openPwModal(userId, label, role) {
+      const old = document.getElementById('pw-modal'); if (old) old.remove();
+      const div = document.createElement('div');
+      div.id = 'pw-modal';
+      div.className = 'modal-backdrop';
+      div.innerHTML = `<div class="modal-box">
+        <div class="flex justify-between items-center"><div><h3 style="margin:0">🔑 Reassign Password</h3><p style="margin:0;font-size:12px;color:var(--gray)">${esc(label)} (${esc(role)})</p></div><button class="icon-btn" onclick="document.getElementById('pw-modal').remove()">✕</button></div>
+        <div id="pw-err" class="alert-err" style="display:none;margin-top:12px"></div>
+        <form id="pw-form" class="flex-col gap-3" style="margin-top:16px">
+          <div class="flex justify-between items-center"><span class="label" style="margin:0">New Password</span><div><button type="button" id="pw-gen" style="background:none;border:none;color:var(--orange);font-size:12px;font-weight:700">↻ Generate Strong</button> <button type="button" id="pw-copy" style="background:none;border:none;font-size:12px;font-weight:700">📋 Copy</button></div></div>
+          <input class="input" id="pw-1" type="password" required minlength="8" placeholder="Min 8 chars (letters & digits)" />
+          <div><label class="label">Confirm Password</label><input class="input" id="pw-2" type="password" required /></div>
+          <div class="flex gap-2"><button class="btn btn-primary" style="flex:1">Assign Password</button><button type="button" class="btn btn-secondary" onclick="document.getElementById('pw-modal').remove()">Cancel</button></div>
+        </form>
+      </div>`;
+      document.body.appendChild(div);
+      document.getElementById('pw-gen').onclick = () => {
+        const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+        let s = 'CK@'; for (let i = 0; i < 8; i++) s += ch[Math.floor(Math.random() * ch.length)]; s += '7';
+        ['pw-1', 'pw-2'].forEach((id) => { const el = document.getElementById(id); el.type = 'text'; el.value = s; });
+      };
+      document.getElementById('pw-copy').onclick = () => { navigator.clipboard.writeText(document.getElementById('pw-1').value); showToast('Password copied'); };
+      document.getElementById('pw-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const p1 = document.getElementById('pw-1').value, p2 = document.getElementById('pw-2').value;
+        try {
+          await api(`/admin/users/${userId}/password`, { method: 'PUT', body: JSON.stringify({ new_password: p1, confirm_password: p2 }) });
+          document.getElementById('pw-modal').remove();
+          showToast(`Password reassigned for ${label}`);
+        } catch (ex) {
+          const eb = document.getElementById('pw-err'); eb.style.display = 'block'; eb.textContent = ex.message;
+        }
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // Views & Router
+    // -----------------------------------------------------------------------
+    async function renderRoute() {
+      const appEl = document.getElementById('app');
+      const { path, params } = currentRoute();
+      if (state.trackTimer) { clearInterval(state.trackTimer); state.trackTimer = null; }
+
+      try {
+        // Guard protected paths
+        if (path === '/checkout' && !state.token) { navigate('/login'); return; }
+        if (path.startsWith('/customer/') && state.user?.role !== 'CUSTOMER') { navigate(state.user ? dashForRole(state.user.role) : '/login'); return; }
+        if (path.startsWith('/restaurant/') && state.user?.role !== 'RESTAURANT') { navigate(state.user ? dashForRole(state.user.role) : '/login'); return; }
+        if (path.startsWith('/delivery/') && state.user?.role !== 'DELIVERY_PARTNER') { navigate(state.user ? dashForRole(state.user.role) : '/login'); return; }
+        if (path.startsWith('/admin/') && state.user?.role !== 'ADMIN') { navigate(state.user ? dashForRole(state.user.role) : '/login'); return; }
+
+        if (path === '/') {
+          const [c, r, f, s] = await Promise.all([api('/foods/categories'), api('/restaurants'), api('/foods?popular=true'), api('/site/config')]);
+          state.categories = c.categories; state.restaurants = r.restaurants; state.foods = f.foods; state.siteConfig = s.settings;
+          const cfg = state.siteConfig;
+          appEl.innerHTML = mainLayout(`
+            <section class="hero"><div class="container">
+              <div class="split-6-6">
+                <div>
+                  <span class="pill pill-orange">★ Fast &bull; Fresh &bull; Delicious</span>
+                  <h1>Good Food.<span>Great Mood.</span></h1>
+                  <p style="color:var(--gray);font-size:16.5px;line-height:1.6;max-width:500px">Order your favourite food from the best restaurants and get it delivered fresh and fast!</p>
+                  <form class="search-bar" style="max-width:500px;margin-top:22px" onsubmit="event.preventDefault();navigate('/menu?search='+encodeURIComponent(this.q.value))">
+                    <span>🔍</span><input name="q" placeholder="Search for dishes, restaurants..." /><button class="btn btn-primary btn-sm">Search →</button>
+                  </form>
+                  <div class="flex wrap gap-2" style="margin-top:20px">
+                    <a class="btn btn-primary" onclick="navigate('/menu')">Order Now →</a>
+                    <a class="btn btn-secondary" onclick="navigate('/restaurants')">Explore Restaurants</a>
+                  </div>
+                </div>
+                <div class="hero-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85" alt="CraveKart gourmet burger" />
+                  <div class="hero-tag-top"><div style="font-size:11px;font-weight:800;color:var(--orange)">DELICIOUSLY DELIVERED!</div><div style="font-size:11.5px;color:var(--gray)">Hot &amp; fresh in ~25 mins</div></div>
+                  <div class="hero-tag-bot"><div class="logo-box" style="width:34px;height:34px;border-radius:999px">🚀</div><div><div style="font-size:12px;font-weight:800">50% OFF First Order</div><div style="font-size:11px;color:#d1d5db">Code ${esc(cfg?.promo_code || 'WELCOME50')}</div></div></div>
+                </div>
+              </div>
+              <div class="trust-bar grid-4">
+                ${[['⚡', '30-Min Delivery', 'Fast & Reliable'], ['🛡', 'Secure Payments', 'Demo Sandbox & COD'], ['🏆', 'Top Restaurants', 'Curated Kitchens'], ['🎧', '24/7 Support', 'Always Here']].map(([i, t, sub]) => `<div class="flex items-center gap-2"><div style="width:42px;height:42px;border-radius:12px;background:var(--light-orange);display:flex;align-items:center;justify-content:center;font-size:18px">${i}</div><div><div style="font-weight:800;font-size:14px">${t}</div><div style="font-size:12px;color:var(--gray)">${sub}</div></div></div>`).join('')}
+              </div>
+            </div></section>
+            <section class="container" style="padding-top:46px">
+              <div class="flex justify-between items-center wrap gap-2" style="margin-bottom:18px"><div><div class="eyebrow">Browse by Craving</div><h2 class="section-title">Food Categories</h2></div><a onclick="navigate('/menu')" style="color:var(--orange);font-weight:700;font-size:13.5px">Explore menu →</a></div>
+              <div class="grid-8">${state.categories.map(x => `<button class="cat-card" onclick="navigate('/menu?category=${encodeURIComponent(x.name)}')"><img src="${esc(x.image_url)}" alt="${esc(x.name)}" /><span style="font-size:12.5px;font-weight:700">${esc(x.name)}</span></button>`).join('')}</div>
+            </section>
+            <section class="container" style="padding-top:50px">
+              <div class="flex justify-between items-center wrap gap-2" style="margin-bottom:20px"><div><div class="eyebrow">Popular Restaurants</div><h2 class="section-title">Top Picks for You</h2></div><a class="btn btn-outline btn-sm" onclick="navigate('/restaurants')">View All Restaurants →</a></div>
+              <div class="grid-4">${state.restaurants.slice(0, 4).map(restaurantCard).join('')}</div>
+            </section>
+            <section class="container" style="padding-top:50px">
+              <div class="promo-banner split-7-5" style="align-items:center">
+                <div><span class="pill" style="background:var(--orange);color:#fff">✨ Special Offer</span><h2 style="font-size:32px;font-weight:800;margin:14px 0 8px">${esc(cfg?.promo_headline || 'GET 50% OFF ON YOUR FIRST ORDER')}</h2><p style="color:#d1d5db;font-size:14.5px">Apply code <strong style="color:#FF8A00">${esc(cfg?.promo_code || 'WELCOME50')}</strong> at checkout.</p><a class="btn btn-primary" style="margin-top:14px" onclick="navigate('/menu')">Order Now →</a></div>
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" alt="Special offer" style="border-radius:18px;height:210px;width:100%;object-fit:cover" />
+              </div>
+            </section>
+            <section class="container" style="padding-top:50px">
+              <div class="flex justify-between items-center wrap gap-2" style="margin-bottom:20px"><div><div class="eyebrow">Customer Favourites</div><h2 class="section-title">Popular Food Items</h2></div><a onclick="navigate('/menu')" style="color:var(--orange);font-weight:700;font-size:13.5px">See all dishes →</a></div>
+              <div class="grid-4">${state.foods.slice(0, 8).map(foodCard).join('')}</div>
+            </section>
+            <section class="container" style="padding-top:50px"><div class="panel">
+              <div class="eyebrow">Why Choose CraveKart?</div><h2 class="section-title" style="margin-bottom:20px">Because You Deserve More</h2>
+              <div class="grid-5">${[['⚡', 'Lightning Fast Delivery', 'Hot meals in ~30 mins.'], ['🛡', 'Secure Payments', 'Demo Sandbox & COD.'], ['🍽', 'Wide Variety', 'Burgers, Pizza, Biryani & more.'], ['📍', 'Real-Time Tracking', 'Live order status updates.'], ['🎧', '24/7 Support', 'Instant notifications.']].map(([i, t, d]) => `<div style="background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:16px"><div style="width:38px;height:38px;border-radius:12px;background:var(--light-orange);display:flex;align-items:center;justify-content:center">${i}</div><h4 style="margin:12px 0 4px;font-size:14.5px;font-weight:800">${t}</h4><p style="margin:0;font-size:12.5px;color:var(--gray)">${d}</p></div>`).join('')}</div>
+            </div></section>
+            <section class="container" style="padding-top:46px">
+              <div class="eyebrow">Customer Testimonials</div><h2 class="section-title" style="margin-bottom:18px">Loved by Foodies</h2>
+              <div class="grid-3">${[['Priya Sharma', 'CraveKart is amazing! Food arrives fresh and super fast.'], ['Rahul Verma', 'Best food delivery platform. Simple checkout and live tracking.'], ['Sneha Reddy', 'Clean interface, great restaurants, and awesome discounts.']].map(([n, r]) => `<div style="background:rgba(255,240,232,0.65);border:1px solid var(--border);border-radius:18px;padding:20px"><p style="font-style:italic;margin:0 0 12px;font-size:14px">&ldquo;${r}&rdquo;</p><div class="flex justify-between"><strong>${n}</strong><span style="color:#FF8A00">★★★★★</span></div></div>`).join('')}</div>
+            </section>
+            <section class="container" style="padding-top:46px"><div class="newsletter-box">
+              <div><h3 style="margin:0;font-weight:800">📩 Stay Updated!</h3><p style="margin:4px 0 0;font-size:13.5px;color:var(--gray)">Get exclusive offers and new restaurant alerts.</p></div>
+              <form class="search-bar" style="min-width:290px" onsubmit="event.preventDefault();showToast('Thanks for subscribing!');this.reset()"><input type="email" required placeholder="Enter your email address" /><button class="btn btn-primary btn-sm">Subscribe →</button></form>
+            </div></section>`, '/');
+          return;
+        }
+
+        if (path === '/restaurants') {
+          const s = params.get('search') || '', c = params.get('cuisine') || 'All';
+          const q = new URLSearchParams(); if (s) q.set('search', s); if (c !== 'All') q.set('cuisine', c);
+          const { restaurants } = await api(`/restaurants?${q}`);
+          appEl.innerHTML = mainLayout(`<div class="container page-pad">
+            <div class="flex justify-between items-center wrap gap-3"><div><div class="eyebrow">Curated Kitchens</div><h1 class="section-title">All Restaurants</h1></div>
+            <form class="search-bar" onsubmit="event.preventDefault();navigate('/restaurants?search='+encodeURIComponent(this.q.value)+'&cuisine=${encodeURIComponent(c)}')"><input name="q" value="${esc(s)}" placeholder="Search restaurants..." /><button class="btn btn-primary btn-sm">Search</button></form></div>
+            <div class="flex wrap gap-2" style="margin-top:16px">${['All', 'Pizza', 'Burgers', 'Biryani', 'Indian', 'Chinese', 'Healthy', 'Desserts'].map(x => `<button class="btn btn-sm ${c === x ? 'btn-primary' : 'btn-outline'}" onclick="navigate('/restaurants?cuisine=${encodeURIComponent(x)}&search=${encodeURIComponent(s)}')">${x}</button>`).join('')}</div>
+            <div class="grid-3" style="margin-top:24px">${restaurants.map(restaurantCard).join('')}</div>
+          </div>`, '/restaurants');
+          return;
+        }
+
+        if (path.startsWith('/restaurants/')) {
+          const id = path.split('/')[2];
+          const d = await api(`/restaurants/${id}`);
+          const r = d.restaurant;
+          appEl.innerHTML = mainLayout(`<div class="container page-pad">
+            <div class="card"><div style="position:relative;height:280px"><img src="${esc(r.image_url)}" style="width:100%;height:100%;object-fit:cover"/><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.75),transparent)"></div><div style="position:absolute;bottom:20px;left:24px;color:#fff"><span class="pill" style="background:var(--orange);color:#fff">${esc(r.cuisine_type)}</span><h1 style="margin:8px 0 4px">${esc(r.name)}</h1><p style="margin:0;font-size:13.5px">${esc(r.description)}</p></div></div>
+            <div class="flex wrap gap-4" style="padding:18px;font-size:13.5px"><strong>⭐ ${r.rating}</strong><span>⏱ ${esc(r.delivery_time)}</span><span>🚚 $${Number(r.delivery_fee).toFixed(2)} fee</span><span>📍 ${esc(r.address)}</span></div></div>
+            <h2 style="margin-top:28px">Menu (${d.menu.length})</h2>
+            <div class="grid-4">${d.menu.map(foodCard).join('')}</div>
+            <div class="split-7-5" style="margin-top:36px">
+              <div><h3>Customer Reviews</h3>${d.reviews.map(rv => `<div class="panel" style="margin-bottom:10px;padding:16px"><div class="flex justify-between"><strong>${esc(rv.user_name)}</strong><strong style="color:#FF8A00">${rv.rating} ★</strong></div><p style="margin:6px 0 0;font-size:13.5px;color:var(--gray)">${esc(rv.comment)}</p></div>`).join('') || '<p style="color:var(--gray)">No reviews yet.</p>'}</div>
+              <div class="panel"><h3>Write a Review</h3>${state.token ? `<form class="flex-col gap-2" onsubmit="event.preventDefault();api('/restaurants/${esc(id)}/reviews',{method:'POST',body:JSON.stringify({rating:Number(this.r.value),comment:this.c.value})}).then(()=>{showToast('Review added');renderRoute()})"><select name="r" class="select"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select><textarea name="c" class="textarea" rows="3" required placeholder="Your feedback..."></textarea><button class="btn btn-primary">Submit Review</button></form>` : '<p style="color:var(--gray)">Sign in to write a review.</p>'}</div>
+            </div>
+          </div>`, '/restaurants');
+          return;
+        }
+
+        if (path === '/menu') {
+          const s = params.get('search') || '', c = params.get('category') || 'All', veg = params.get('veg') === 'true';
+          const q = new URLSearchParams(); if (s) q.set('search', s); if (c !== 'All') q.set('category', c); if (veg) q.set('veg', 'true');
+          const [{ categories }, { foods }] = await Promise.all([api('/foods/categories'), api(`/foods?${q}`)]);
+          appEl.innerHTML = mainLayout(`<div class="container page-pad">
+            <div class="flex justify-between items-center wrap gap-3"><div><div class="eyebrow">Freshly Prepared</div><h1 class="section-title">Explore Menu</h1></div>
+              <div class="flex items-center gap-2 wrap">
+                <label class="btn btn-outline btn-sm"><input type="checkbox" ${veg ? 'checked' : ''} onchange="navigate('/menu?category=${encodeURIComponent(c)}&search=${encodeURIComponent(s)}&veg='+this.checked)" /> Pure Veg</label>
+                <form class="search-bar" onsubmit="event.preventDefault();navigate('/menu?search='+encodeURIComponent(this.q.value)+'&category=${encodeURIComponent(c)}&veg=${veg}')"><input name="q" value="${esc(s)}" placeholder="Search dishes..." /><button class="btn btn-primary btn-sm">Go</button></form>
+              </div>
+            </div>
+            <div class="flex wrap gap-2" style="margin-top:16px">
+              <button class="btn btn-sm ${c === 'All' ? 'btn-primary' : 'btn-outline'}" onclick="navigate('/menu?search=${encodeURIComponent(s)}&veg=${veg}')">All</button>
+              ${categories.map(x => `<button class="btn btn-sm ${c.toLowerCase() === x.name.toLowerCase() ? 'btn-primary' : 'btn-outline'}" onclick="navigate('/menu?category=${encodeURIComponent(x.name)}&search=${encodeURIComponent(s)}&veg=${veg}')">${esc(x.name)}</button>`).join('')}
+            </div>
+            <div class="grid-4" style="margin-top:24px">${foods.map(foodCard).join('')}</div>
+          </div>`, '/menu');
+          return;
+        }
+
+        if (path.startsWith('/foods/')) {
+          const id = path.split('/')[2];
+          const { food: f, restaurant: r } = await api(`/foods/${id}`);
+          window._foodMap[f.food_id] = f;
+          appEl.innerHTML = mainLayout(`<div class="container page-pad"><div class="panel split-6-6">
+            <img src="${esc(f.image_url)}" style="width:100%;height:380px;object-fit:cover;border-radius:18px" />
+            <div><span class="pill pill-orange">${esc(f.category)}</span><h1 style="margin:10px 0 6px">${esc(f.name)}</h1>
+              ${r ? `<a onclick="navigate('/restaurants/${esc(r.restaurant_id)}')" style="color:var(--orange);font-weight:700">${esc(r.name)}</a>` : ''}
+              <p style="color:var(--gray);line-height:1.6">${esc(f.description)}</p>
+              <div style="font-size:13.5px;margin:12px 0">⭐ <strong>${f.rating}</strong> &bull; ⏱ ${esc(f.prep_time)} &bull; 🔥 ${f.calories} kcal</div>
+              <div style="font-size:28px;font-weight:800;margin-bottom:16px">$${Number(f.final_price).toFixed(2)}</div>
+              <button class="btn btn-primary" onclick="addToCart(window._foodMap['${esc(f.food_id)}'],1)">+ Add to Cart</button>
+            </div>
+          </div></div>`, '/menu');
+          return;
+        }
+
+        if (path === '/cart') {
+          await refreshCart();
+          const { items, summary } = state.cart;
+          appEl.innerHTML = mainLayout(`<div class="container page-pad">
+            <div class="flex justify-between items-center"><h1 class="section-title">Shopping Cart</h1>${items.length ? `<button class="btn btn-danger btn-sm" onclick="(async()=>{if(state.token)await api('/cart',{method:'DELETE'});else localStorage.removeItem('cravekart_guest_cart');await refreshCart();renderRoute()})()">Clear Cart</button>` : ''}</div>
+            ${!items.length ? `<div class="panel" style="text-align:center;margin-top:24px;padding:48px"><h3>Your cart is empty</h3><a class="btn btn-primary" onclick="navigate('/menu')">Browse Menu</a></div>` : `
+              <div class="split-7-5" style="margin-top:22px">
+                <div class="flex-col gap-3">${items.map(it => `<div class="panel flex justify-between items-center wrap gap-3" style="padding:16px">
+                  <div class="flex items-center gap-3"><img src="${esc(it.image_url)}" style="width:68px;height:68px;border-radius:12px;object-fit:cover"/><div><div style="font-size:12px;color:var(--orange);font-weight:700">${esc(it.restaurant_name)}</div><strong>${esc(it.name)}</strong><div style="font-size:13px;color:var(--gray)">$${Number(it.unit_price).toFixed(2)}</div></div></div>
+                  <div class="flex items-center gap-2">
+                    <button class="icon-btn" style="width:30px;height:30px" onclick="updateCartQty('${esc(it.food_id)}',${it.quantity - 1})">-</button>
+                    <strong>${it.quantity}</strong>
+                    <button class="icon-btn" style="width:30px;height:30px" onclick="updateCartQty('${esc(it.food_id)}',${it.quantity + 1})">+</button>
+                    <strong style="min-width:64px;text-align:right">$${Number(it.line_total).toFixed(2)}</strong>
+                    <button class="icon-btn" onclick="updateCartQty('${esc(it.food_id)}',0)">🗑</button>
+                  </div>
+                </div>`).join('')}</div>
+                <div class="panel">
+                  <h3 style="margin-top:0">Order Summary</h3>
+                  <form class="flex gap-2" onsubmit="event.preventDefault();state.couponCode=this.c.value;refreshCart().then(renderRoute)"><input name="c" class="input" value="${esc(state.couponCode)}" placeholder="WELCOME50 / CRAVE20" /><button class="btn btn-dark btn-sm">Apply</button></form>
+                  <div class="flex-col gap-2" style="margin-top:16px;font-size:14px">
+                    <div class="flex justify-between"><span>Subtotal</span><strong>$${Number(summary.subtotal).toFixed(2)}</strong></div>
+                    <div class="flex justify-between"><span>Delivery</span><strong>$${Number(summary.delivery_fee).toFixed(2)}</strong></div>
+                    ${summary.discount > 0 ? `<div class="flex justify-between" style="color:#059669"><span>Discount</span><strong>-$${Number(summary.discount).toFixed(2)}</strong></div>` : ''}
+                    <div class="flex justify-between"><span>Tax</span><strong>$${Number(summary.tax).toFixed(2)}</strong></div>
+                    <div class="flex justify-between" style="border-top:1px solid #eee;padding-top:10px;font-size:18px"><strong>Total</strong><strong style="color:var(--orange)">$${Number(summary.total).toFixed(2)}</strong></div>
+                  </div>
+                  <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="navigate('${state.token ? '/checkout' : '/login'}')">${state.token ? 'Proceed to Checkout' : 'Login to Checkout'}</button>
+                </div>
+              </div>`}
+          </div>`, '/cart');
+          return;
+        }
+
+        if (path === '/checkout') {
+          await refreshCart();
+          const { addresses } = await api('/profile/addresses');
+          const { items, summary } = state.cart;
+          state.payState.cardHolder = state.user?.full_name || state.payState.cardHolder;
+          appEl.innerHTML = mainLayout(`<div class="container page-pad">
+            <h1 class="section-title">Checkout &amp; Demo Payment</h1>
+            <div id="chk-err" class="alert-err" style="display:none;margin-top:14px"></div>
+            <form id="chk-form" class="split-7-5" style="margin-top:20px">
+              <div class="flex-col gap-4">
+                <div class="panel">
+                  <h3 style="margin-top:0">Delivery Address</h3>
+                  ${addresses.length ? `<div class="flex-col gap-2" style="margin-bottom:12px">${addresses.map((a, i) => `<label class="flex items-center gap-2" style="padding:10px;border:1px solid var(--border);border-radius:12px"><input type="radio" name="saved_addr" value="${esc(a.address_id)}" ${i === 0 ? 'checked' : ''}/><span><strong>${esc(a.label)}:</strong> ${esc(a.street)}, ${esc(a.city)}</span></label>`).join('')}<label class="flex items-center gap-2"><input type="radio" name="saved_addr" value="NEW" /><span>Use a new address below</span></label></div>` : ''}
+                  <div class="grid-2" style="gap:10px"><input class="input" name="label" value="Home" placeholder="Label"/><input class="input" name="city" value="Metro City" placeholder="City"/><input class="input" name="street" style="grid-column:1/-1" placeholder="Street address" ${addresses.length ? '' : 'required'}/></div>
+                </div>
+                ${demoPaymentHtml(summary.total, true)}
+              </div>
+              <div class="panel">
+                <h3 style="margin-top:0">Order Summary (${items.length})</h3>
+                ${items.map(i => `<div class="flex justify-between" style="font-size:13.5px;margin-bottom:6px"><span>${i.quantity}x ${esc(i.name)}</span><strong>$${Number(i.line_total).toFixed(2)}</strong></div>`).join('')}
+                <div style="border-top:1px solid #eee;margin-top:12px;padding-top:12px;font-size:18px" class="flex justify-between"><strong>Total</strong><strong style="color:var(--orange)">$${Number(summary.total).toFixed(2)}</strong></div>
+                <button class="btn btn-primary btn-block" style="margin-top:16px" ${items.length ? '' : 'disabled'}>Confirm &amp; Pay $${Number(summary.total).toFixed(2)}</button>
+              </div>
+            </form>
+          </div>`, '/cart');
+          document.getElementById('chk-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const selId = fd.get('saved_addr');
+            let addr = { label: fd.get('label') || 'Home', street: fd.get('street'), city: fd.get('city') || 'Metro City' };
+            if (selId && selId !== 'NEW') addr = addresses.find((a) => a.address_id === selId) || addr;
+            if (!addr.street?.trim()) { const eb = document.getElementById('chk-err'); eb.style.display = 'block'; eb.textContent = 'Street address is required.'; return; }
+            try {
+              const { order } = await api('/orders', { method: 'POST', body: JSON.stringify({ ...getPayPayload(), coupon_code: state.couponCode || summary.coupon_code || '', delivery_address: addr }) });
+              await refreshCart();
+              showToast(order.payment_status === 'PAID_DEMO' ? `Demo payment approved (${order.payment_details?.transaction_id})` : 'Order placed!');
+              navigate(`/track-order?orderId=${order.order_id}`);
+            } catch (ex) {
+              const eb = document.getElementById('chk-err'); eb.style.display = 'block'; eb.textContent = ex.message;
+            }
+          };
+          return;
+        }
+
+        if (path === '/track-order') {
+          if (!state.token) {
+            appEl.innerHTML = mainLayout(`<div class="container page-pad" style="max-width:520px;text-align:center"><div class="panel"><h2>Track Your Order</h2><p style="color:var(--gray)">Sign in to track live order status.</p><a class="btn btn-primary" onclick="navigate('/login')">Sign In</a></div></div>`, '/track-order');
+            return;
+          }
+          const loadTrack = async () => {
+            const { orders } = await api('/orders');
+            const oid = params.get('orderId') || orders[0]?.order_id;
+            const detail = oid ? await api(`/orders/${oid}`) : null;
+            const o = detail?.order, asg = detail?.delivery_assignment;
+            const STEPS = ['PLACED', 'CONFIRMED', 'PREPARING', 'READY_FOR_PICKUP', 'PICKED_UP', 'OUT_FOR_DELIVERY', 'DELIVERED'];
+            const idx = o ? STEPS.indexOf(o.status) : -1;
+            appEl.innerHTML = mainLayout(`<div class="container page-pad">
+              <div class="flex justify-between items-center"><h1 class="section-title">Live Order Tracking</h1><button class="btn btn-secondary btn-sm" onclick="renderRoute()">↻ Refresh</button></div>
+              <div class="flex wrap gap-2" style="margin-top:16px">${orders.slice(0, 6).map(x => `<button class="btn btn-sm ${oid === x.order_id ? 'btn-primary' : 'btn-outline'}" onclick="navigate('/track-order?orderId=${esc(x.order_id)}')">#${x.order_id.slice(-6).toUpperCase()} &bull; ${esc(x.restaurant_name)}</button>`).join('')}</div>
+              ${o ? `<div class="panel" style="margin-top:20px">
+                <div class="flex justify-between items-center wrap gap-2"><div><span style="font-size:12px;font-weight:800;color:var(--orange)">#${o.order_id.slice(-6).toUpperCase()}</span><h2 style="margin:2px 0">${esc(o.restaurant_name)}</h2></div><span class="pill pill-orange">${esc(o.status.replaceAll('_', ' '))}</span></div>
+                ${o.status !== 'CANCELLED' ? `<div class="flex wrap justify-between gap-2" style="margin:22px 0">${STEPS.map((s, i) => `<div style="text-align:center;flex:1;min-width:80px"><div style="width:32px;height:32px;border-radius:999px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:${i <= idx ? 'var(--orange)' : '#eee'};color:${i <= idx ? '#fff' : '#888'}">✓</div><div style="font-size:10.5px;font-weight:700;margin-top:6px">${s.replaceAll('_', ' ')}</div></div>`).join('')}</div>` : ''}
+                ${asg ? `<div style="background:var(--light-orange);border-radius:16px;padding:16px;margin-bottom:16px"><div class="flex justify-between wrap"><strong>Rider: ${esc(asg.partner_name)}</strong><span class="pill pill-orange">SIMULATED TRACKING (API Polled)</span></div><div style="font-size:12.5px;color:var(--gray);margin-top:4px">${esc(asg.current_location?.label)} (${asg.current_location?.lat}, ${asg.current_location?.lng})</div></div>` : ''}
+                <div class="grid-2" style="font-size:13.5px"><div><strong>Items:</strong> ${(o.items || []).map(i => `${i.quantity}x ${esc(i.name)}`).join(', ')}</div><div><strong>Payment:</strong> ${esc(o.payment_details?.channel || o.payment_method)} (${esc(o.payment_status)}) ${o.payment_details?.transaction_id ? `• ${esc(o.payment_details.transaction_id)}` : ''} | <strong>Total: $${Number(o.total).toFixed(2)}</strong></div></div>
+              </div>` : '<div class="panel" style="margin-top:20px">No orders yet.</div>'}
+            </div>`, '/track-order');
+          };
+          await loadTrack();
+          state.trackTimer = setInterval(() => { if (currentRoute().path === '/track-order') loadTrack(); }, 5000);
+          return;
+        }
+
+        if (path === '/login') {
+          appEl.innerHTML = mainLayout(`<div class="container page-pad" style="max-width:900px"><div class="card split-5-7" style="gap:0">
+            <div style="background:var(--dark);color:#fff;padding:32px">${logoHtml(true)}<h2 style="margin-top:22px">Welcome back</h2><p style="font-size:13px;color:#d1d5db">Quick-fill local demo accounts:</p>
+              <div class="flex-col gap-2" style="margin-top:16px">
+                ${[['Customer', 'customer@cravekart.demo', 'Customer@123'], ['Restaurant', 'restaurant@cravekart.demo', 'Restaurant@123'], ['Delivery Partner', 'delivery@cravekart.demo', 'Delivery@123'], ['Super Admin', 'superadmin@cravekart.demo', 'SuperAdmin@123']].map(([l, e, p]) => `<button type="button" class="btn btn-sm" style="justify-content:flex-start;border-radius:10px;background:${l === 'Super Admin' ? 'rgba(255,90,31,0.25)' : 'rgba(255,255,255,0.1)'};color:${l === 'Super Admin' ? '#FF8A00' : '#fff'}" onclick="document.getElementById('lg-e').value='${e}';document.getElementById('lg-p').value='${p}'">${l}: ${e}</button>`).join('')}
+              </div>
+            </div>
+            <div style="padding:32px"><h1 style="margin:0;font-size:24px;font-weight:800">Sign In</h1><p style="font-size:13px;color:var(--gray)">New here? <a onclick="navigate('/register')" style="color:var(--orange);font-weight:700">Create account</a></p>
+              <div id="lg-err" class="alert-err" style="display:none;margin-top:12px"></div>
+              <form id="lg-form" class="flex-col gap-3" style="margin-top:18px">
+                <div><label class="label">Email</label><input id="lg-e" class="input" type="email" required /></div>
+                <div><div class="flex justify-between"><label class="label">Password</label><a onclick="navigate('/forgot-password')" style="font-size:12px;color:var(--orange);font-weight:700">Forgot Password?</a></div><input id="lg-p" class="input" type="password" required /></div>
+                <button class="btn btn-primary btn-block">Sign In</button>
+              </form>
+            </div>
+          </div></div>`, '/login');
+          document.getElementById('lg-form').onsubmit = async (e) => {
+            e.preventDefault();
+            try {
+              const d = await api('/auth/login', { method: 'POST', body: JSON.stringify({ email: document.getElementById('lg-e').value, password: document.getElementById('lg-p').value }) });
+              setAuth(d.token, d.user); await refreshCart(); await refreshWishlist();
+              navigate(dashForRole(d.user.role));
+            } catch (ex) { const eb = document.getElementById('lg-err'); eb.style.display = 'block'; eb.textContent = ex.message; }
+          };
+          return;
+        }
+
+        if (path === '/register') {
+          const defRole = params.get('role') || 'Customer';
+          appEl.innerHTML = mainLayout(`<div class="container page-pad" style="max-width:640px"><div class="panel">
+            <h1 style="margin:0;font-size:24px;font-weight:800">Create Account</h1>
+            <div id="rg-err" class="alert-err" style="display:none;margin-top:12px"></div>
+            <form id="rg-form" class="flex-col gap-3" style="margin-top:16px">
+              <div><label class="label">Role</label><select name="role" class="select"><option ${defRole === 'Customer' ? 'selected' : ''}>Customer</option><option ${defRole === 'Restaurant' ? 'selected' : ''}>Restaurant</option><option ${defRole === 'Delivery Partner' ? 'selected' : ''}>Delivery Partner</option></select></div>
+              <div class="grid-2" style="gap:10px"><input name="full_name" class="input" required placeholder="Full Name" /><input name="phone" class="input" required placeholder="Phone (+1-555-0199)" /></div>
+              <input name="email" class="input" type="email" required placeholder="Email Address" />
+              <div class="grid-2" style="gap:10px"><input name="password" class="input" type="password" required minlength="8" placeholder="Password" /><input name="confirm_password" class="input" type="password" required placeholder="Confirm Password" /></div>
+              <button class="btn btn-primary">Create Account</button>
+            </form>
+          </div></div>`, '/login');
+          document.getElementById('rg-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const body = Object.fromEntries(new FormData(e.target).entries());
+            try {
+              const d = await api('/auth/register', { method: 'POST', body: JSON.stringify(body) });
+              setAuth(d.token, d.user); await refreshCart(); navigate(dashForRole(d.user.role));
+            } catch (ex) { const eb = document.getElementById('rg-err'); eb.style.display = 'block'; eb.textContent = ex.message; }
+          };
+          return;
+        }
+
+        if (path === '/forgot-password') {
+          appEl.innerHTML = mainLayout(`<div class="container page-pad" style="max-width:460px"><div class="panel">
+            <h1 style="margin:0;font-size:22px;font-weight:800">Forgot / Reset Password</h1>
+            <form id="fp-1" class="flex-col gap-2" style="margin-top:14px"><input name="email" class="input" type="email" required placeholder="Account email" /><button class="btn btn-primary">Get Reset Token</button></form>
+            <form id="fp-2" class="flex-col gap-2" style="margin-top:16px"><input id="fp-tok" name="token" class="input" required placeholder="Reset token" /><input name="new_password" class="input" type="password" required minlength="8" placeholder="New password" /><input name="confirm_password" class="input" type="password" required placeholder="Confirm password" /><button class="btn btn-dark">Reset Password</button></form>
+          </div></div>`, '/login');
+          document.getElementById('fp-1').onsubmit = async (e) => { e.preventDefault(); const d = await api('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email: e.target.email.value }) }); if (d.dev_reset_token) document.getElementById('fp-tok').value = d.dev_reset_token; showToast('Reset token generated'); };
+          document.getElementById('fp-2').onsubmit = async (e) => { e.preventDefault(); await api('/auth/reset-password', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }); showToast('Password updated'); navigate('/login'); };
+          return;
+        }
+
+        if (path === '/about') {
+          appEl.innerHTML = mainLayout(`<div class="container page-pad" style="max-width:840px"><div class="panel"><span class="pill pill-orange">About CraveKart</span><h1>Good Food. Great Mood.</h1><p style="color:var(--gray);line-height:1.7">CraveKart is an online food delivery platform with dedicated portals for Customers, Restaurants, Delivery Partners, and Super Admin, backed by Flask and AWS DynamoDB/SNS support.</p></div></div>`, '/about');
+          return;
+        }
+
+        if (path === '/contact') {
+          appEl.innerHTML = mainLayout(`<div class="container page-pad" style="max-width:640px"><div class="panel"><h1>Contact Support</h1><form class="flex-col gap-3" onsubmit="event.preventDefault();showToast('Message received!');this.reset()"><input class="input" required placeholder="Your name"/><input class="input" type="email" required placeholder="Email"/><textarea class="textarea" rows="4" required placeholder="How can we help?"></textarea><button class="btn btn-primary">Send Message</button></form></div></div>`, '/contact');
+          return;
+        }
+
+        // ---------------- Customer Dashboard ----------------
+        const CUST_NAV = [['Overview', '/customer/dashboard', '📊'], ['My Orders', '/customer/orders', '📦'], ['Wishlist', '/customer/wishlist', '❤️'], ['Profile & Addresses', '/customer/profile', '👤']];
+        if (path === '/customer/dashboard') {
+          const [{ orders }, { notifications }] = await Promise.all([api('/orders'), api('/notifications')]);
+          appEl.innerHTML = dashLayout(`Welcome, ${state.user.full_name}`, 'Orders, wishlist, and notifications', CUST_NAV, path, `
+            <div class="grid-4"><div class="stat-card"><div class="stat-label">Orders</div><div class="stat-val">${orders.length}</div></div><div class="stat-card"><div class="stat-label">Cart</div><div class="stat-val">${state.cart.items.length}</div></div><div class="stat-card"><div class="stat-label">Wishlist</div><div class="stat-val">${state.wishlistIds.length}</div></div><div class="stat-card"><div class="stat-label">Unread Alerts</div><div class="stat-val">${notifications.filter(n => !n.is_read).length}</div></div></div>
+            <div class="split-7-5" style="margin-top:22px">
+              <div class="panel"><h3 style="margin-top:0">Recent Orders</h3>${orders.slice(0, 5).map(o => `<div class="flex justify-between" style="padding:10px 0;border-bottom:1px solid #f3f4f6"><span><strong>${esc(o.restaurant_name)}</strong> (#${o.order_id.slice(-6).toUpperCase()})</span><span class="pill pill-orange">${esc(o.status)}</span></div>`).join('')}</div>
+              <div class="panel"><div class="flex justify-between"><h3 style="margin-top:0">Notifications</h3><button class="btn btn-outline btn-sm" onclick="api('/notifications/read-all',{method:'PUT'}).then(renderRoute)">Mark Read</button></div>${notifications.slice(0, 6).map(n => `<div style="padding:10px;border-radius:12px;margin-bottom:8px;background:${n.is_read ? 'var(--cream)' : 'var(--light-orange)'}"><strong>${esc(n.title)}</strong><div style="font-size:12px;color:var(--gray)">${esc(n.message)}</div></div>`).join('')}</div>
+            </div>`);
+          return;
+        }
+        if (path === '/customer/orders') {
+          const { orders } = await api('/orders');
+          window._custOrders = Object.fromEntries(orders.map((o) => [o.order_id, o]));
+          appEl.innerHTML = dashLayout('My Orders', 'Track orders or pay unpaid COD orders via Demo Pay', CUST_NAV, path, `
+            <div class="flex-col gap-3">${orders.map(o => `<div class="panel">
+              <div class="flex justify-between items-center wrap gap-2">
+                <div><strong style="color:var(--orange);font-size:12px">#${o.order_id.slice(-6).toUpperCase()}</strong><h3 style="margin:2px 0">${esc(o.restaurant_name)}</h3><div style="font-size:12px;color:var(--gray)">${esc(o.payment_status)} ${o.payment_details?.transaction_id ? `• ${esc(o.payment_details.transaction_id)}` : ''}</div></div>
+                <div class="flex wrap gap-2">
+                  <span class="pill pill-orange">${esc(o.status)}</span>
+                  ${o.payment_status !== 'PAID_DEMO' && o.status !== 'CANCELLED' ? `<button class="btn btn-dark btn-sm" onclick="openPayOrderModal('${esc(o.order_id)}')">💳 Pay Now (Demo)</button>` : ''}
+                  <a class="btn btn-outline btn-sm" onclick="navigate('/track-order?orderId=${esc(o.order_id)}')">Track</a>
+                  ${['PLACED', 'CONFIRMED'].includes(o.status) ? `<button class="btn btn-danger btn-sm" onclick="api('/orders/${esc(o.order_id)}/status',{method:'PUT',body:JSON.stringify({status:'CANCELLED'})}).then(()=>{showToast('Cancelled');renderRoute()})">Cancel</button>` : ''}
+                </div>
+              </div>
+              <div class="flex justify-between" style="margin-top:10px;font-size:13.5px"><span style="color:var(--gray)">${(o.items || []).map(i => `${i.quantity}x ${esc(i.name)}`).join(', ')}</span><strong>$${Number(o.total).toFixed(2)}</strong></div>
+            </div>`).join('')}</div>`);
+          return;
+        }
+        if (path === '/customer/wishlist') {
+          const d = await api('/profile/wishlist');
+          appEl.innerHTML = dashLayout('Wishlist', 'Saved dishes and restaurants', CUST_NAV, path, `<div class="grid-3">${d.foods.map(foodCard).join('')}${d.restaurants.map(restaurantCard).join('')}</div>`);
+          return;
+        }
+        if (path === '/customer/profile') {
+          const { addresses } = await api('/profile/addresses');
+          appEl.innerHTML = dashLayout('Profile & Addresses', '', CUST_NAV, path, `<div class="split-5-7">
+            <form class="panel flex-col gap-3" onsubmit="event.preventDefault();api('/profile',{method:'PUT',body:JSON.stringify({full_name:this.fn.value,phone:this.ph.value})}).then(r=>{setAuth(state.token,r.user);showToast('Saved')})">
+              <h3 style="margin-top:0">Personal Info</h3><input name="fn" class="input" value="${esc(state.user.full_name)}"/><input name="ph" class="input" value="${esc(state.user.phone)}"/><button class="btn btn-primary">Save</button>
+            </form>
+            <div class="panel"><h3 style="margin-top:0">Saved Addresses</h3>${addresses.map(a => `<div class="flex justify-between items-center" style="padding:10px 0;border-bottom:1px solid #f3f4f6"><span><strong>${esc(a.label)}:</strong> ${esc(a.street)}, ${esc(a.city)}</span><button class="icon-btn" onclick="api('/profile/addresses/${esc(a.address_id)}',{method:'DELETE'}).then(renderRoute)">🗑</button></div>`).join('')}
+              <form class="grid-2" style="gap:10px;margin-top:14px" onsubmit="event.preventDefault();api('/profile/addresses',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(this)))}).then(renderRoute)"><input name="label" class="input" value="Home" placeholder="Label"/><input name="city" class="input" value="Metro City" placeholder="City"/><input name="street" class="input" required style="grid-column:1/-1" placeholder="Street"/><button class="btn btn-primary" style="grid-column:1/-1">Add Address</button></form>
+            </div>
+          </div>`);
+          return;
+        }
+
+        // ---------------- Restaurant Dashboard ----------------
+        const REST_NAV = [['Overview', '/restaurant/dashboard', '📊'], ['Manage Menu', '/restaurant/menu', '🍽'], ['Incoming Orders', '/restaurant/orders', '📋'], ['Restaurant Profile', '/restaurant/profile', '🏪']];
+        if (path === '/restaurant/dashboard') {
+          const [{ restaurants }, { orders }] = await Promise.all([api('/restaurants?mine=true'), api('/orders')]);
+          const rev = orders.filter(o => o.status !== 'CANCELLED').reduce((a, o) => a + Number(o.total || 0), 0);
+          appEl.innerHTML = dashLayout('Restaurant Partner Hub', '', REST_NAV, path, `
+            <div class="grid-3"><div class="stat-card"><div class="stat-label">Kitchens</div><div class="stat-val">${restaurants.length}</div></div><div class="stat-card"><div class="stat-label">Orders</div><div class="stat-val">${orders.length}</div></div><div class="stat-card"><div class="stat-label">Sales</div><div class="stat-val">$${rev.toFixed(2)}</div></div></div>
+            <div class="panel" style="margin-top:22px"><h3 style="margin-top:0">Recent Orders</h3>${orders.slice(0, 6).map(o => `<div class="flex justify-between" style="padding:10px 0;border-bottom:1px solid #f3f4f6"><span><strong>#${o.order_id.slice(-6).toUpperCase()}</strong> &bull; ${esc(o.customer_name)}</span><span class="pill pill-orange">${esc(o.status)}</span></div>`).join('')}</div>`);
+          return;
+        }
+        if (path === '/restaurant/menu') {
+          const { restaurants } = await api('/restaurants?mine=true');
+          const rid = restaurants[0]?.restaurant_id || '';
+          const { foods } = rid ? await api(`/foods?restaurant_id=${rid}&include_unavailable=true`) : { foods: [] };
+          appEl.innerHTML = dashLayout('Manage Menu', '', REST_NAV, path, `<div class="split-5-7">
+            <form class="panel flex-col gap-3" onsubmit="event.preventDefault();api('/foods',{method:'POST',body:JSON.stringify({...Object.fromEntries(new FormData(this)),restaurant_id:'${esc(rid)}'})}).then(()=>{showToast('Added');renderRoute()})">
+              <h3 style="margin-top:0">Add Menu Item</h3><input name="name" class="input" required placeholder="Dish Name"/><input name="price" class="input" type="number" step="0.01" required placeholder="Price"/><input name="category" class="input" value="Burgers" placeholder="Category"/><textarea name="description" class="textarea" rows="2" placeholder="Description"></textarea><button class="btn btn-primary">Add Dish</button>
+            </form>
+            <div class="flex-col gap-2">${foods.map(f => `<div class="panel flex justify-between items-center" style="padding:14px"><div><strong>${esc(f.name)}</strong><div style="font-size:12px;color:var(--gray)">${esc(f.category)} &bull; $${Number(f.final_price).toFixed(2)}</div></div><div class="flex gap-2"><button class="btn btn-outline btn-sm" onclick="api('/foods/${esc(f.food_id)}',{method:'PUT',body:JSON.stringify({is_available:${!f.is_available}})}).then(renderRoute)">${f.is_available ? 'In Stock' : 'Out'}</button><button class="btn btn-danger btn-sm" onclick="api('/foods/${esc(f.food_id)}',{method:'DELETE'}).then(renderRoute)">🗑</button></div></div>`).join('')}</div>
+          </div>`);
+          return;
+        }
+        if (path === '/restaurant/orders') {
+          const { orders } = await api('/orders');
+          appEl.innerHTML = dashLayout('Incoming Orders', '', REST_NAV, path, `<div class="flex-col gap-3">${orders.map(o => `<div class="panel flex justify-between items-center wrap gap-2">
+            <div><strong>#${o.order_id.slice(-6).toUpperCase()} &bull; ${esc(o.customer_name)}</strong><div style="font-size:12.5px;color:var(--gray)">${(o.items || []).map(i => `${i.quantity}x ${esc(i.name)}`).join(', ')}</div></div>
+            <div class="flex wrap gap-2"><span class="pill pill-orange">${esc(o.status)}</span>
+              ${o.status === 'PLACED' ? `<button class="btn btn-success btn-sm" onclick="api('/orders/${esc(o.order_id)}/status',{method:'PUT',body:JSON.stringify({status:'CONFIRMED'})}).then(renderRoute)">Accept</button><button class="btn btn-danger btn-sm" onclick="api('/orders/${esc(o.order_id)}/status',{method:'PUT',body:JSON.stringify({status:'CANCELLED'})}).then(renderRoute)">Reject</button>` : ''}
+              ${o.status === 'CONFIRMED' ? `<button class="btn btn-primary btn-sm" onclick="api('/orders/${esc(o.order_id)}/status',{method:'PUT',body:JSON.stringify({status:'PREPARING'})}).then(renderRoute)">Prepare</button>` : ''}
+              ${o.status === 'PREPARING' ? `<button class="btn btn-dark btn-sm" onclick="api('/orders/${esc(o.order_id)}/status',{method:'PUT',body:JSON.stringify({status:'READY_FOR_PICKUP'})}).then(renderRoute)">Ready for Pickup</button>` : ''}
+            </div>
+          </div>`).join('')}</div>`);
+          return;
+        }
+        if (path === '/restaurant/profile') {
+          const { restaurants } = await api('/restaurants?mine=true');
+          const r = restaurants[0] || {};
+          appEl.innerHTML = dashLayout('Restaurant Profile', '', REST_NAV, path, `<form class="panel flex-col gap-3" style="max-width:600px" onsubmit="event.preventDefault();api('${r.restaurant_id ? `/restaurants/${r.restaurant_id}` : '/restaurants'}',{method:'${r.restaurant_id ? 'PUT' : 'POST'}',body:JSON.stringify(Object.fromEntries(new FormData(this)))}).then(()=>{showToast('Saved');renderRoute()})">
+            <input name="name" class="input" required value="${esc(r.name || '')}" placeholder="Restaurant Name"/><input name="cuisine_type" class="input" required value="${esc(r.cuisine_type || '')}" placeholder="Cuisine"/><input name="address" class="input" required value="${esc(r.address || '')}" placeholder="Address"/><textarea name="description" class="textarea" rows="3" placeholder="Description">${esc(r.description || '')}</textarea><button class="btn btn-primary">Save Profile</button>
+          </form>`);
+          return;
+        }
+
+        // ---------------- Delivery Dashboard ----------------
+        const DELIV_NAV = [['Overview', '/delivery/dashboard', '📊'], ['Assigned Orders', '/delivery/assigned', '🛵'], ['Delivery History', '/delivery/history', '📜']];
+        if (path === '/delivery/dashboard') {
+          const d = await api('/delivery/assignments');
+          appEl.innerHTML = dashLayout('Delivery Partner Hub', '', DELIV_NAV, path, `
+            <div class="promo-banner flex justify-between items-center wrap gap-3"><div><div style="font-size:12px;color:#FF8A00;font-weight:800">AVAILABILITY</div><h2 style="margin:4px 0">${state.user.is_available ? 'Online & Ready' : 'Offline'}</h2></div><button class="btn btn-primary" onclick="api('/delivery/availability',{method:'PUT',body:JSON.stringify({is_available:${!state.user.is_available}})}).then(r=>{setAuth(state.token,r.user);renderRoute()})">${state.user.is_available ? 'Go Offline' : 'Go Online'}</button></div>
+            <div class="grid-3" style="margin-top:20px"><div class="stat-card"><div class="stat-label">Active</div><div class="stat-val">${d.earnings.active_deliveries}</div></div><div class="stat-card"><div class="stat-label">Completed</div><div class="stat-val">${d.earnings.completed_deliveries}</div></div><div class="stat-card"><div class="stat-label">Earnings</div><div class="stat-val">$${Number(d.earnings.total).toFixed(2)}</div></div></div>
+            <div class="panel" style="margin-top:20px"><h3 style="margin-top:0">Ready for Pickup (${d.available_orders.length})</h3>${d.available_orders.map(o => `<div class="flex justify-between items-center" style="padding:10px 0;border-bottom:1px solid #f3f4f6"><span><strong>${esc(o.restaurant_name)}</strong> &bull; ${esc(o.delivery_address?.street)}</span><button class="btn btn-primary btn-sm" onclick="api('/delivery/assignments/${esc(o.order_id)}/accept',{method:'POST'}).then(()=>{showToast('Accepted');renderRoute()})">Accept</button></div>`).join('') || '<p style="color:var(--gray)">No unassigned ready orders.</p>'}</div>`);
+          return;
+        }
+        if (path === '/delivery/assigned') {
+          const d = await api('/delivery/assignments');
+          const active = (d.assignments || []).filter((a) => !['DELIVERED', 'CANCELLED'].includes(a.status));
+          appEl.innerHTML = dashLayout('Assigned Deliveries', '', DELIV_NAV, path, `<div class="flex-col gap-3">${active.map(a => `<div class="panel">
+            <div class="flex justify-between items-center wrap gap-2"><div><strong>#${a.order_id.slice(-6).toUpperCase()} &bull; ${esc(a.restaurant_name)}</strong><div style="font-size:12.5px;color:var(--gray)">To: ${esc(a.customer_name)} (${esc(a.delivery_address?.street)})</div></div><span class="pill pill-orange">${esc(a.status)}</span></div>
+            <div class="flex wrap gap-2" style="margin-top:12px">
+              <button class="btn btn-outline btn-sm" onclick="api('/delivery/location',{method:'POST',body:JSON.stringify({assignment_id:'${esc(a.assignment_id)}',lat:${(a.current_location?.lat || 28.61) + 0.002},lng:${(a.current_location?.lng || 77.2) + 0.002},label:'Simulated Rider Ping'})}).then(()=>{showToast('Simulated GPS pinged');renderRoute()})">📍 Ping Simulated GPS</button>
+              ${a.status === 'ASSIGNED' ? `<button class="btn btn-primary btn-sm" onclick="api('/delivery/assignments/${esc(a.assignment_id)}/status',{method:'PUT',body:JSON.stringify({status:'PICKED_UP'})}).then(renderRoute)">Picked Up</button>` : ''}
+              ${a.status === 'PICKED_UP' ? `<button class="btn btn-primary btn-sm" onclick="api('/delivery/assignments/${esc(a.assignment_id)}/status',{method:'PUT',body:JSON.stringify({status:'OUT_FOR_DELIVERY'})}).then(renderRoute)">Out for Delivery</button>` : ''}
+              ${a.status === 'OUT_FOR_DELIVERY' ? `<button class="btn btn-success btn-sm" onclick="api('/delivery/assignments/${esc(a.assignment_id)}/status',{method:'PUT',body:JSON.stringify({status:'DELIVERED'})}).then(renderRoute)">Confirm Delivered</button>` : ''}
+            </div>
+          </div>`).join('') || '<div class="panel">No active assignments.</div>'}</div>`);
+          return;
+        }
+        if (path === '/delivery/history') {
+          const d = await api('/delivery/assignments');
+          const done = (d.assignments || []).filter((a) => a.status === 'DELIVERED');
+          appEl.innerHTML = dashLayout('Delivery History', '', DELIV_NAV, path, `<div class="panel table-wrap"><table><thead><tr><th>Order</th><th>Restaurant</th><th>Customer</th><th>Earning</th></tr></thead><tbody>${done.map(h => `<tr><td>#${h.order_id.slice(-6).toUpperCase()}</td><td>${esc(h.restaurant_name)}</td><td>${esc(h.customer_name)}</td><td style="color:#059669;font-weight:800">+$${Number(h.delivery_earning).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`);
+          return;
+        }
+
+        // ---------------- Super Admin Command Center ----------------
+        const ADM_NAV = [['Overview', '/admin/dashboard', '📊'], ['Website Control', '/admin/website', '🌐'], ['Restaurants & Menu', '/admin/restaurants', '🏪'], ['Orders & Dispatch', '/admin/orders', '📋'], ['Delivery Partners', '/admin/delivery-partners', '🛵'], ['Users & Passwords', '/admin/users', '🔑'], ['Analytics & Categories', '/admin/analytics', '📈']];
+        if (path === '/admin/dashboard') {
+          const d = await api('/admin/dashboard'); const m = d.metrics;
+          appEl.innerHTML = dashLayout('Super Admin Command Center', 'Full control over website, restaurants, orders, riders & passwords', ADM_NAV, path, `
+            <div class="grid-5">${[['Customers', m.total_customers], ['Restaurants', `${m.approved_restaurants}/${m.total_restaurants}`], ['Online Riders', `${m.online_delivery_partners}/${m.total_delivery_partners}`], ['Active Orders', `${m.active_orders}/${m.total_orders}`], ['Revenue', `$${Number(m.total_revenue).toFixed(2)}`]].map(([l, v]) => `<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-val" style="font-size:22px">${v}</div></div>`).join('')}</div>
+            <div class="split-7-5" style="margin-top:22px">
+              <div class="panel table-wrap"><h3 style="margin-top:0">Recent Transactions (Demo Paid: $${Number(m.paid_demo_revenue).toFixed(2)})</h3><table><thead><tr><th>Order</th><th>Customer</th><th>Payment</th><th>Status</th><th>Total</th></tr></thead><tbody>${d.recent_orders.map(o => `<tr><td><strong>#${o.order_id.slice(-6).toUpperCase()}</strong></td><td>${esc(o.customer_name)}</td><td>${esc(o.payment_status)}</td><td><span class="pill pill-orange">${esc(o.status)}</span></td><td><strong>$${Number(o.total).toFixed(2)}</strong></td></tr>`).join('')}</tbody></table></div>
+              <form class="panel flex-col gap-3" onsubmit="event.preventDefault();api('/admin/notifications/broadcast',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(this)))}).then(r=>{showToast('Sent to '+r.sent_to+' users');this.reset()})"><h3 style="margin-top:0">Broadcast Notification</h3><select name="role" class="select"><option value="ALL">All Users</option><option value="CUSTOMER">Customers</option><option value="RESTAURANT">Restaurants</option><option value="DELIVERY_PARTNER">Delivery Partners</option></select><input name="title" class="input" required placeholder="Title"/><textarea name="message" class="textarea" rows="3" required placeholder="Message..."></textarea><button class="btn btn-primary">Send Broadcast</button></form>
+            </div>`);
+          return;
+        }
+        if (path === '/admin/website') {
+          const { settings: s } = await api('/admin/site-settings');
+          appEl.innerHTML = dashLayout('Website Control', 'Manage announcement bar, promo banner, tax rate & maintenance mode', ADM_NAV, path, `
+            <form class="panel grid-2" style="max-width:820px;gap:14px" onsubmit="event.preventDefault();const f=this;api('/admin/site-settings',{method:'PUT',body:JSON.stringify({site_name:f.site_name.value,tagline:f.tagline.value,announcement_text:f.announcement_text.value,promo_headline:f.promo_headline.value,promo_code:f.promo_code.value,tax_rate:Number(f.tax_rate.value),default_delivery_fee:Number(f.default_delivery_fee.value),announcement_enabled:f.announcement_enabled.checked,maintenance_mode:f.maintenance_mode.checked})}).then(r=>{state.siteConfig=r.settings;showToast('Website updated!')})">
+              <div><label class="label">Site Name</label><input name="site_name" class="input" value="${esc(s.site_name)}"/></div>
+              <div><label class="label">Tagline</label><input name="tagline" class="input" value="${esc(s.tagline)}"/></div>
+              <div style="grid-column:1/-1"><label class="label">Announcement Bar</label><input name="announcement_text" class="input" value="${esc(s.announcement_text)}"/></div>
+              <div><label class="label">Promo Headline</label><input name="promo_headline" class="input" value="${esc(s.promo_headline)}"/></div>
+              <div><label class="label">Promo Code</label><input name="promo_code" class="input" value="${esc(s.promo_code)}"/></div>
+              <div><label class="label">Tax Rate</label><input name="tax_rate" type="number" step="0.01" class="input" value="${s.tax_rate}"/></div>
+              <div><label class="label">Delivery Fee</label><input name="default_delivery_fee" type="number" step="0.5" class="input" value="${s.default_delivery_fee}"/></div>
+              <label class="flex items-center gap-2"><input name="announcement_enabled" type="checkbox" ${s.announcement_enabled ? 'checked' : ''}/> Show Announcement Bar</label>
+              <label class="flex items-center gap-2" style="color:#dc2626"><input name="maintenance_mode" type="checkbox" ${s.maintenance_mode ? 'checked' : ''}/> Maintenance Notice</label>
+              <button class="btn btn-primary" style="grid-column:1/-1">Save Website Settings</button>
+            </form>`);
+          return;
+        }
+        if (path === '/admin/restaurants') {
+          const [{ restaurants }, { foods }] = await Promise.all([api('/admin/restaurants'), api('/admin/foods')]);
+          const tab = params.get('tab') || 'rest';
+          appEl.innerHTML = dashLayout('Restaurants & Menu Control', 'Approve, suspend, reset owner passwords & moderate dishes', ADM_NAV, path, `
+            <div class="flex gap-2" style="margin-bottom:16px"><button class="btn btn-sm ${tab === 'rest' ? 'btn-primary' : 'btn-outline'}" onclick="navigate('/admin/restaurants?tab=rest')">Restaurants (${restaurants.length})</button><button class="btn btn-sm ${tab === 'foods' ? 'btn-primary' : 'btn-outline'}" onclick="navigate('/admin/restaurants?tab=foods')">Menu Items (${foods.length})</button></div>
+            ${tab === 'rest' ? `<div class="flex-col gap-3">${restaurants.map(r => `<div class="panel flex justify-between items-center wrap gap-3">
+              <div class="flex items-center gap-3"><img src="${esc(r.image_url)}" style="width:60px;height:60px;border-radius:12px;object-fit:cover"/><div><strong>${esc(r.name)}</strong><div style="font-size:12px;color:var(--gray)">${esc(r.cuisine_type)} &bull; ${esc(r.status)} &bull; ${r.is_open ? 'Open' : 'Closed'}</div></div></div>
+              <div class="flex wrap gap-2">
+                ${r.status !== 'APPROVED' ? `<button class="btn btn-success btn-sm" onclick="api('/admin/restaurants/${esc(r.restaurant_id)}/status',{method:'PUT',body:JSON.stringify({status:'APPROVED'})}).then(()=>{showToast('Approved');renderRoute()})">Approve</button>` : ''}
+                ${r.status !== 'SUSPENDED' ? `<button class="btn btn-danger btn-sm" onclick="api('/admin/restaurants/${esc(r.restaurant_id)}/status',{method:'PUT',body:JSON.stringify({status:'SUSPENDED'})}).then(()=>{showToast('Suspended');renderRoute()})">Suspend</button>` : ''}
+                <button class="btn btn-outline btn-sm" onclick="api('/admin/restaurants/${esc(r.restaurant_id)}',{method:'PUT',body:JSON.stringify({is_open:${!r.is_open}})}).then(renderRoute)">${r.is_open ? 'Close' : 'Open'}</button>
+                ${r.owner_id ? `<button class="btn btn-secondary btn-sm" onclick="openPwModal('${esc(r.owner_id)}','${esc(r.name)} Owner','RESTAURANT')">🔑 Reset Password</button>` : ''}
+                <button class="btn btn-danger btn-sm" onclick="if(confirm('Delete restaurant?'))api('/admin/restaurants/${esc(r.restaurant_id)}',{method:'DELETE'}).then(renderRoute)">🗑</button>
+              </div>
+            </div>`).join('')}</div>` : `<div class="grid-2">${foods.map(f => `<div class="panel flex justify-between items-center" style="padding:14px"><div><strong>${esc(f.name)}</strong><div style="font-size:12px;color:var(--gray)">${esc(f.restaurant_name)} &bull; $${Number(f.final_price).toFixed(2)}</div></div><div class="flex gap-2"><button class="btn btn-outline btn-sm" onclick="api('/admin/foods/${esc(f.food_id)}',{method:'PUT',body:JSON.stringify({is_available:${!f.is_available}})}).then(renderRoute)">${f.is_available ? 'Enabled' : 'Disabled'}</button><button class="btn btn-danger btn-sm" onclick="api('/admin/foods/${esc(f.food_id)}',{method:'DELETE'}).then(renderRoute)">🗑</button></div></div>`).join('')}</div>`}`);
+          return;
+        }
+        if (path === '/admin/orders') {
+          const [{ orders }, { delivery_partners: ps }] = await Promise.all([api('/admin/orders'), api('/admin/delivery-partners')]);
+          const STS = ['PLACED', 'CONFIRMED', 'PREPARING', 'READY_FOR_PICKUP', 'PICKED_UP', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'];
+          appEl.innerHTML = dashLayout('Orders & Dispatch Control', 'Override statuses and assign delivery partners', ADM_NAV, path, `<div class="panel table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Restaurant</th><th>Assign Rider</th><th>Override Status</th><th>Total</th></tr></thead><tbody>${orders.map(o => `<tr>
+            <td><strong>#${o.order_id.slice(-6).toUpperCase()}</strong></td><td>${esc(o.customer_name)}<div style="font-size:11px;color:var(--gray)">${esc(o.payment_status)}</div></td><td>${esc(o.restaurant_name)}</td>
+            <td><select class="select" style="padding:6px;font-size:12px" onchange="if(this.value)api('/admin/orders/${esc(o.order_id)}/assign-partner',{method:'POST',body:JSON.stringify({partner_id:this.value})}).then(()=>{showToast('Rider assigned');renderRoute()})"><option value="">Unassigned</option>${ps.map(p => `<option value="${esc(p.user_id)}" ${o.delivery_partner_id === p.user_id ? 'selected' : ''}>${esc(p.full_name)}</option>`).join('')}</select></td>
+            <td><select class="select" style="padding:6px;font-size:12px" onchange="api('/admin/orders/${esc(o.order_id)}/override',{method:'PUT',body:JSON.stringify({status:this.value})}).then(()=>{showToast('Status updated');renderRoute()})">${STS.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+            <td><strong>$${Number(o.total).toFixed(2)}</strong></td>
+          </tr>`).join('')}</tbody></table></div>`);
+          return;
+        }
+        if (path === '/admin/delivery-partners') {
+          const { delivery_partners: ps } = await api('/admin/delivery-partners');
+          appEl.innerHTML = dashLayout('Delivery Partners Control', 'Manage fleet availability & reassign rider passwords', ADM_NAV, path, `<div class="grid-2">${ps.map(p => `<div class="panel">
+            <div class="flex justify-between items-center"><div><h3 style="margin:0">${esc(p.full_name)}</h3><div style="font-size:12px;color:var(--gray)">${esc(p.email)} &bull; ${esc(p.vehicle_info || 'Standard')}</div></div><span class="pill ${p.is_available ? 'pill-green' : 'pill-gray'}">${p.is_available ? 'ONLINE' : 'OFFLINE'}</span></div>
+            <div class="grid-3" style="margin-top:12px;padding:12px;border-radius:12px;background:var(--cream);text-align:center"><div><div class="stat-label">Active</div><strong>${p.active_deliveries}</strong></div><div><div class="stat-label">Done</div><strong>${p.completed_deliveries}</strong></div><div><div class="stat-label">Earned</div><strong style="color:var(--orange)">$${Number(p.total_earnings).toFixed(2)}</strong></div></div>
+            <div class="flex wrap gap-2" style="margin-top:12px">
+              <button class="btn btn-outline btn-sm" onclick="api('/admin/delivery-partners/${esc(p.user_id)}',{method:'PUT',body:JSON.stringify({is_available:${!p.is_available}})}).then(renderRoute)">${p.is_available ? 'Set Offline' : 'Set Online'}</button>
+              <button class="btn btn-secondary btn-sm" onclick="openPwModal('${esc(p.user_id)}','${esc(p.full_name)}','DELIVERY_PARTNER')">🔑 Reassign Password</button>
+              <button class="btn btn-danger btn-sm" onclick="api('/admin/delivery-partners/${esc(p.user_id)}',{method:'PUT',body:JSON.stringify({is_active:${!p.is_active}})}).then(renderRoute)">${p.is_active ? 'Suspend' : 'Activate'}</button>
+            </div>
+          </div>`).join('')}</div>`);
+          return;
+        }
+        if (path === '/admin/users') {
+          const rf = params.get('role') || 'ALL';
+          const { users } = await api(`/admin/users?role=${encodeURIComponent(rf)}`);
+          appEl.innerHTML = dashLayout('Users & Password Management', '', ADM_NAV, path, `
+            <div class="flex wrap gap-2" style="margin-bottom:16px">${['ALL', 'CUSTOMER', 'RESTAURANT', 'DELIVERY_PARTNER', 'ADMIN'].map(r => `<button class="btn btn-sm ${rf === r ? 'btn-primary' : 'btn-outline'}" onclick="navigate('/admin/users?role=${r}')">${r}</button>`).join('')}</div>
+            <div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead><tbody>${users.map(u => `<tr>
+              <td><strong>${esc(u.full_name)}</strong></td><td>${esc(u.email)}</td><td><span class="pill pill-orange">${esc(u.role)}</span></td>
+              <td><span class="pill ${u.is_active ? 'pill-green' : 'pill-red'}">${u.is_active ? 'Active' : 'Suspended'}</span></td>
+              <td style="text-align:right"><button class="btn btn-secondary btn-sm" onclick="openPwModal('${esc(u.user_id)}','${esc(u.full_name)}','${esc(u.role)}')">🔑 Password</button> ${u.role !== 'ADMIN' ? `<button class="btn btn-outline btn-sm" onclick="api('/admin/users/${esc(u.user_id)}',{method:'PUT',body:JSON.stringify({is_active:${!u.is_active}})}).then(renderRoute)">${u.is_active ? 'Suspend' : 'Activate'}</button>` : ''}</td>
+            </tr>`).join('')}</tbody></table></div>`);
+          return;
+        }
+        if (path === '/admin/analytics') {
+          const [a, { categories }] = await Promise.all([api('/admin/analytics'), api('/foods/categories')]);
+          appEl.innerHTML = dashLayout('Analytics & Categories', '', ADM_NAV, path, `<div class="split-7-5">
+            <div class="panel"><h3 style="margin-top:0">Top Restaurants</h3>${(a.top_restaurants || []).map(r => `<div class="flex justify-between" style="padding:10px 0;border-bottom:1px solid #f3f4f6"><strong>${esc(r.name)}</strong><strong style="color:var(--orange)">$${Number(r.revenue).toFixed(2)}</strong></div>`).join('') || '<p style="color:var(--gray)">No sales yet.</p>'}</div>
+            <div class="panel"><h3 style="margin-top:0">Food Categories</h3>
+              <form class="flex gap-2" onsubmit="event.preventDefault();api('/admin/categories',{method:'POST',body:JSON.stringify({name:this.n.value})}).then(()=>{showToast('Added');renderRoute()})"><input name="n" class="input" required placeholder="New category"/><button class="btn btn-primary btn-sm">Add</button></form>
+              <div style="margin-top:14px">${categories.map(c => `<div class="flex justify-between items-center" style="padding:8px 0;border-bottom:1px solid #f3f4f6"><span>${esc(c.name)}</span><button class="icon-btn" onclick="api('/admin/categories/${esc(c.category_id)}',{method:'DELETE'}).then(renderRoute)">🗑</button></div>`).join('')}</div>
+            </div>
+          </div>`);
+          return;
+        }
+
+        navigate('/');
+      } catch (e) {
+        appEl.innerHTML = mainLayout(`<div class="container page-pad"><div class="alert-err">${esc(e.message)}</div></div>`, '/');
+      }
+    }
+
+    window.updateCartQty = async (fid, qty) => {
+      if (!state.token) {
+        let cur = JSON.parse(localStorage.getItem('cravekart_guest_cart') || '[]');
+        cur = qty <= 0 ? cur.filter((x) => x.food_id !== fid) : cur.map((x) => x.food_id === fid ? { ...x, quantity: qty, line_total: Number((x.unit_price * qty).toFixed(2)) } : x);
+        localStorage.setItem('cravekart_guest_cart', JSON.stringify(cur));
+      } else {
+        await api(`/cart/${fid}`, { method: 'PUT', body: JSON.stringify({ quantity: qty }) });
+      }
+      await refreshCart(); renderRoute();
+    };
+
+    window.openPayOrderModal = (oid) => {
+      const o = window._custOrders?.[oid]; if (!o) return;
+      state.payState.method = 'DEMO_CARD';
+      state.payState.cardHolder = state.user?.full_name || 'Customer';
+      const old = document.getElementById('pay-ord-modal'); if (old) old.remove();
+      const m = document.createElement('div');
+      m.id = 'pay-ord-modal'; m.className = 'modal-backdrop';
+      m.innerHTML = `<div class="modal-box" style="max-width:560px">
+        <div class="flex justify-between items-center" style="margin-bottom:10px"><h3 style="margin:0">Pay Order #${o.order_id.slice(-6).toUpperCase()} ($${Number(o.total).toFixed(2)})</h3><button class="icon-btn" onclick="document.getElementById('pay-ord-modal').remove()">✕</button></div>
+        ${demoPaymentHtml(o.total, false)}
+        <div class="flex gap-2" style="margin-top:14px"><button class="btn btn-primary" style="flex:1" id="pay-ord-go">Confirm Demo Payment</button><button class="btn btn-secondary" onclick="document.getElementById('pay-ord-modal').remove()">Cancel</button></div>
+      </div>`;
+      document.body.appendChild(m);
+      document.getElementById('pay-ord-go').onclick = async () => {
+        try {
+          const res = await api(`/orders/${oid}/pay-demo`, { method: 'POST', body: JSON.stringify(getPayPayload()) });
+          m.remove(); showToast(`Demo payment confirmed (${res.order.payment_details?.transaction_id})`); renderRoute();
+        } catch (ex) { showToast(ex.message, 'error'); }
+      };
+    };
+
+    window.addEventListener('hashchange', renderRoute);
+    (async () => {
+      if (state.token) {
+        try { const d = await api('/auth/me'); setAuth(state.token, d.user); } catch { setAuth('', null); }
+      }
+      await refreshCart();
+      await refreshWishlist();
+      renderRoute();
+    })();
+  </script>
+</body>
+
+</html>
